@@ -1,0 +1,33 @@
+type Query {
+  users: [User!]!
+  user(uid: String!): User
+  transactions: [Transaction!]!
+  transaction(uid: String!): Transaction
+}
+
+type User @key(fields: "uid") {
+  id: String!
+  email: String!
+  username: String!
+  firstName: String!
+  lastName: String!
+  transactions: [Transaction]
+}
+
+type Transaction @key(fields: "uid") {
+  id: String!
+  transactionId: String!
+  amount: Float!
+  userPaymentMethod: UserPaymentMethod!
+  user: User!
+}
+
+type UserPaymentMethod {
+  uid: String!
+  paymentMethod: PaymentMethod!
+}
+
+type PaymentMethod {
+  uid: String!
+  name: String!
+}
